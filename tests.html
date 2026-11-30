@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html data-page="tests" lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -915,7 +915,7 @@ function route(){
   var t=byId(id);
   if(!t){S=null;var c=id.indexOf("cat-")===0&&CATS.filter(function(x){return "cat-"+x.id===id})[0];if(c)renderCategory(c);else renderCatalog();show("cat");if(!first)window.scrollTo({top:Math.max(0,cat.offsetTop-80)});first=false;return}
   if(!S||S.t!==t){S={t:t,name:"",org:"",i:0,ans:[],sits:[]};}
-  first=false;show("run");startScreen();top();
+  first=false;show("run");startScreen();top();window.SA_open?SA_open(t.id):(window.SA_q=window.SA_q||[]).push(t.id);
 }
 
 function startScreen(){
@@ -1265,5 +1265,6 @@ addEventListener("hashchange",route);
 route();loadCounts();
 })();
 </script>
+<script src="stats.js" defer></script>
 </body>
 </html>
