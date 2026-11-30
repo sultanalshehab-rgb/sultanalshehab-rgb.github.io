@@ -873,8 +873,9 @@ var TOPIC_OF={disc:"self",jung:"self",style:"self",career:"career",lead:"lead",t
 var TOPIC="all";
 /* ---- taken counter (shared across visitors, shown only above 10) ---- */
 var CNT_API="https://abacus.jasoncameron.dev",CNT_NS="sultanalshehab-tests",COUNTS={};
+var SHOW_COUNTS=false; /* Sultan 2026-11-30: keep counting, hide badges until numbers are high */
 function tcText(n){return "اختبره "+ar(n)+" "+(n%100>10||n%100===0&&n<100?"شخصاً":"شخص")}
-function fillCounts(){[].forEach.call(document.querySelectorAll("[data-tc]"),function(el){var n=COUNTS[el.dataset.tc];if(n>10){el.textContent=el.tagName==="SMALL"?"· "+tcText(n):tcText(n);el.hidden=false}})}
+function fillCounts(){if(!SHOW_COUNTS)return;[].forEach.call(document.querySelectorAll("[data-tc]"),function(el){var n=COUNTS[el.dataset.tc];if(n>10){el.textContent=el.tagName==="SMALL"?"· "+tcText(n):tcText(n);el.hidden=false}})}
 function loadCounts(){TESTS.forEach(function(t){
   if(COUNTS[t.id]!=null)return;
   fetch(CNT_API+"/get/"+CNT_NS+"/test-"+t.id).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&typeof j.value==="number"){COUNTS[t.id]=j.value;fillCounts()}}).catch(function(){});
