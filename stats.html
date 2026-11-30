@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>إحصائيات الموقع</title>
+<style>
+@font-face{font-family:'Dubai';font-weight:400;src:url('fonts/Dubai-Regular.woff2') format('woff2')}
+@font-face{font-family:'Dubai';font-weight:700;src:url('fonts/Dubai-Bold.woff2') format('woff2')}
+:root{--bg:#0d2436;--card:#153650;--ink:#eef3f7;--muted:#a9bccb;--acc:#2dd4bf;--line:#244a66}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Dubai',system-ui,sans-serif;line-height:1.6}
+main{max-width:860px;margin:0 auto;padding:28px 16px 48px}
+h1{margin:0 0 4px;font-size:1.6rem}
+.sub{color:var(--muted);margin:0 0 22px;font-size:.95rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:26px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.k b{display:block;font-size:2rem;color:var(--acc);line-height:1.2}
+.k span{color:var(--muted);font-size:.9rem}
+h2{font-size:1.15rem;margin:26px 0 10px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:.95rem}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:400;font-size:.85rem}
+td.n{font-variant-numeric:tabular-nums;width:90px}
+.bar{height:6px;background:var(--acc);border-radius:3px;margin-top:4px;opacity:.8}
+.note{color:var(--muted);font-size:.85rem;margin-top:18px}
+button{font:inherit;background:var(--acc);color:#0d2436;border:0;border-radius:10px;padding:8px 16px;cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>إحصائيات الموقع</h1>
+<p class="sub">صفحة خاصة غير مربوطة بالموقع ولا تظهر في محركات البحث. <button id="r" type="button">تحديث</button></p>
+<div class="kpis" id="kpis"></div>
+<h2>الاختبارات</h2>
+<table><thead><tr><th>الاختبار</th><th>فتحوه</th><th>أكملوه</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="note">عدّ الزيارات بدأ ٣٠ نوفمبر ٢٠٢٦. «زائر» = جهاز مختلف. «فتحوه» بدأ عدّه ٣٠ نوفمبر، و«أكملوه» يُعدّ من بداية نوفمبر تقريباً (والاختبارات الأحدث من تاريخ إضافتها)، ويشمل تجارب البناء. زياراتك أنت من هذا الجهاز ما تنحسب بعد فتح هذه الصفحة.</p>
+</main>
+<script>
+(function(){
+try{localStorage.setItem("sa-optout","1")}catch(e){}
+var A="https://abacus.jasoncameron.dev/get/";
+var TESTS=[["disc","DISC"],["jung","أنماط الشخصية الـ١٦"],["career-adapt","جاهزيتك لخطوتك المهنية"],["values","ما الذي يهمك في العمل"],["leadership","القائد الملهم"],["burnout","الاحتراق الوظيفي"],["resilience","المرونة النفسية"],["eq","اللياقة العاطفية"],["style","ما نمط شخصيتك؟"],["perspective","التقييم الذاتي للمنظور"],["diplo","التواصل بدبلوماسية"],["thieves","ما الذي يسلب وقتك؟"],["team","إسهاماتي في الفريق"],["control","التوتر والقلق: السيطرة"]];
+var KP=[["visitors-site","زوار الموقع"],["views-home","مشاهدات الرئيسية"],["views-tests","مشاهدات صفحة الاختبارات"],["visitors-tests","زوار صفحة الاختبارات"]];
+function ar(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
+function get(ns,k){return fetch(A+ns+"/"+k,{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){return typeof j.value==="number"?j.value:0}).catch(function(){return 0})}
+function load(){
+  Promise.all(KP.map(function(x){return get("sultanalshehab-site",x[0])})).then(function(v){
+    document.getElementById("kpis").innerHTML=KP.map(function(x,i){return '<div class="k"><b>'+ar(v[i])+'</b><span>'+x[1]+'</span></div>'}).join("");
+  });
+  Promise.all(TESTS.map(function(t){return Promise.all([get("sultanalshehab-site","open-"+t[0]),get("sultanalshehab-tests","test-"+t[0])])})).then(function(v){
+    var rows=TESTS.map(function(t,i){return {n:t[1],o:v[i][0],c:v[i][1]}}).sort(function(a,b){return b.c-a.c||b.o-a.o});
+    var mx=Math.max.apply(null,rows.map(function(r){return r.c}).concat([1]));
+    var tot=rows.reduce(function(s,r){return s+r.c},0);
+    document.getElementById("tb").innerHTML=rows.map(function(r){return '<tr><td>'+r.n+'<div class="bar" style="width:'+(r.c/mx*100)+'%"></div></td><td class="n">'+ar(r.o)+'</td><td class="n">'+ar(r.c)+'</td></tr>'}).join("")+'<tr><td><b>المجموع</b></td><td></td><td class="n"><b>'+ar(tot)+'</b></td></tr>';
+  });
+}
+document.getElementById("r").onclick=load;load();
+})();
+</script>
+</body>
+</html>

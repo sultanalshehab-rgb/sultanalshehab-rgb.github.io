@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html data-page="tests" lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -873,8 +873,9 @@ var TOPIC_OF={disc:"self",jung:"self",style:"self",career:"career",lead:"lead",t
 var TOPIC="all";
 /* ---- taken counter (shared across visitors, shown only above 10) ---- */
 var CNT_API="https://abacus.jasoncameron.dev",CNT_NS="sultanalshehab-tests",COUNTS={};
+var SHOW_COUNTS=false; /* Sultan 2026-11-30: keep counting, hide badges until numbers are high */
 function tcText(n){return "اختبره "+ar(n)+" "+(n%100>10||n%100===0&&n<100?"شخصاً":"شخص")}
-function fillCounts(){[].forEach.call(document.querySelectorAll("[data-tc]"),function(el){var n=COUNTS[el.dataset.tc];if(n>10){el.textContent=el.tagName==="SMALL"?"· "+tcText(n):tcText(n);el.hidden=false}})}
+function fillCounts(){if(!SHOW_COUNTS)return;[].forEach.call(document.querySelectorAll("[data-tc]"),function(el){var n=COUNTS[el.dataset.tc];if(n>10){el.textContent=el.tagName==="SMALL"?"· "+tcText(n):tcText(n);el.hidden=false}})}
 function loadCounts(){TESTS.forEach(function(t){
   if(COUNTS[t.id]!=null)return;
   fetch(CNT_API+"/get/"+CNT_NS+"/test-"+t.id).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&typeof j.value==="number"){COUNTS[t.id]=j.value;fillCounts()}}).catch(function(){});
@@ -915,7 +916,7 @@ function route(){
   var t=byId(id);
   if(!t){S=null;var c=id.indexOf("cat-")===0&&CATS.filter(function(x){return "cat-"+x.id===id})[0];if(c)renderCategory(c);else renderCatalog();show("cat");if(!first)window.scrollTo({top:Math.max(0,cat.offsetTop-80)});first=false;return}
   if(!S||S.t!==t){S={t:t,name:"",org:"",i:0,ans:[],sits:[]};}
-  first=false;show("run");startScreen();top();
+  first=false;show("run");startScreen();top();window.SA_open?SA_open(t.id):(window.SA_q=window.SA_q||[]).push(t.id);
 }
 
 function startScreen(){
@@ -1265,5 +1266,6 @@ addEventListener("hashchange",route);
 route();loadCounts();
 })();
 </script>
+<script src="stats.js" defer></script>
 </body>
 </html>
