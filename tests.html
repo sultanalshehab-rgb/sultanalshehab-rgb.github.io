@@ -43,7 +43,8 @@ button,input,textarea,select{font:inherit;color:inherit}
 .top{background:var(--navy);color:var(--on-navy);position:sticky;top:0;z-index:20;border-bottom:1px solid #ffffff14}
 .top .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
 .brand{font-size:1.2rem;font-weight:700;display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand i{width:30px;height:30px;border-radius:50% 50% 6px 6px;background:var(--gold);display:inline-block}
+.brand i{font-style:normal;font-family:inherit;font-size:.82rem;font-weight:700;line-height:1;color:#0d2436;background:var(--gold);padding:7px 14px;border-radius:999px;display:inline-block;white-space:nowrap}
+.top .brand{color:var(--on-navy);white-space:nowrap}.top .brand:hover{color:var(--gold)}
 .top nav{display:flex;align-items:center;gap:18px;font-size:.95rem;color:var(--on-navy-muted)}
 .top nav a{text-decoration:none}
 .top nav a:hover{color:var(--gold)}
@@ -278,7 +279,7 @@ footer{padding-block:30px 40px;padding-inline:16px;color:var(--muted);font-size:
 <body>
 <header class="top">
   <div class="in">
-    <a class="brand" href="index.html" aria-label="الصفحة الرئيسية"><i></i></a>
+    <a class="brand" href="index.html" title="العودة للصفحة الرئيسية"><i>الرئيسية</i>سلطان الشهاب</a>
     <nav>
       <a href="index.html#coaching">الكوتشنج</a>
       <a href="index.html#programs">البرامج</a>
