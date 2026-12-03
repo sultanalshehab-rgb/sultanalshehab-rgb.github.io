@@ -243,7 +243,12 @@ footer{padding-block:30px 40px;color:var(--muted);font-size:.88rem;text-align:ce
 .top .nav-lang a:hover{border-color:var(--gold);color:var(--gold)}
 @media (max-width:900px){.top ul li.nav-lang{display:list-item}.top ul{flex-wrap:nowrap;gap:8px;align-items:center}.brand{white-space:nowrap}}
 @media (max-width:420px){.top .nav-lang a{padding:3px 9px;font-size:.8rem}.top .in{gap:6px;padding-inline:14px}.top ul{gap:6px}}
-@media (max-width:460px){.brand .bn{display:none}}
+.lead{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.lead .bn{font-family:var(--display);font-size:1.2rem;font-weight:700;text-decoration:none;margin-inline-start:4px}
+.lead .lang-btn{display:inline-block;border:1.5px solid #ffffff59;color:var(--on-navy);padding:5.5px 13px;border-radius:999px;font-weight:700;font-size:.82rem;line-height:1;text-decoration:none;white-space:nowrap}
+.lead .lang-btn:hover{border-color:var(--gold);color:var(--gold)}
+@media (max-width:420px){.lead{gap:6px}.lead .bn{font-size:1rem}.lead .lang-btn{padding:6.5px 11px}}
+@media (max-width:460px){.lead .bn{display:none}}
 </style>
 </head>
 <body>
@@ -252,14 +257,17 @@ footer{padding-block:30px 40px;color:var(--muted);font-size:.88rem;text-align:ce
 <div dir="rtl" lang="ar">
 <header class="top">
   <div class="in">
-    <a class="brand" href="#home" title="الصفحة الرئيسية"><i>الرئيسية</i><span class="bn">سلطان الشهاب</span></a>
+    <div class="lead">
+      <a class="brand" href="#home" title="الصفحة الرئيسية"><i>الرئيسية</i></a>
+      <a class="lang-btn" href="en/" hreflang="en" lang="en">EN</a>
+      <a class="bn" href="#home">سلطان الشهاب</a>
+    </div>
     <ul>
       <li><a href="#coaching">الكوتشنج</a></li>
       <li><a href="#programs">البرامج</a></li>
       <li><a href="#trips">الرحلات التعليمية</a></li>
       <li class="nav-tests"><a href="tests.html">الاختبارات</a></li>
       <li><a href="#about">نبذة</a></li>
-      <li class="nav-lang"><a href="en/" hreflang="en" lang="en">EN</a></li>
     </ul>
     <a class="book" href="https://airtable.com/appvS94pd4R5zDikc/shrgEllxVpJM32PHk" target="_blank" rel="noopener">احجز جلسة</a>
   </div>
